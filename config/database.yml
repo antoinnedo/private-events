@@ -1,0 +1,15 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  # Add/edit these two lines
+  username: anthonydo
+  password: your_new_secret_password_here # <-- Put the password you just created here
+
+development:
+  <<: *default
+  database: private_events_development
+
+test:
+  <<: *default
+  database: private_events_test
